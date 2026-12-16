@@ -1,0 +1,6 @@
+src,dst,port,count,source
+it,dmz,443,120,acl-12
+it,ot,502,44,acl-31
+ot,it,3389,3,acl-77
+ot,historian,502,10,acl-90
+it,ot,22,7,acl-52

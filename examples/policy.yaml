@@ -1,0 +1,17 @@
+zones:
+  - it
+  - ot
+  - dmz
+
+allow:
+  - src: it
+    dst: dmz
+    port: 443
+  - src: it
+    dst: ot
+    port: 502
+
+deny:
+  - src: ot
+    dst: it
+    port: "*"
