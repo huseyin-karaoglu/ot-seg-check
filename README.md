@@ -3,10 +3,10 @@
 OT/IT segmentasyonunu **politika-akış** düzeyinde denetler: niyet (izin/ret kuralları) ile gözlenen
 akışı karşılaştırır ve üç durumlu rapor üretir — `kanit`, `bilinmiyor`, `uygunsuz`. Bağımlılık yok.
 
-> Panel notu: statik analiz yalıtımı **kanıtlamaz**. Bu araç "segmented" hükmü vermez; politikanın
+> Kapsam notu: statik analiz yalıtımı **kanıtlamaz**. Bu araç "segmented" hükmü vermez; politikanın
 > niyeti ile akışın uyumunu, dosya hash'i ve zaman damgasıyla gösterir. Sızma testi değildir.
 
-**Panel kararı:** 30 fikir içinde 2. sıra (80,9/100) — "denetimde gösterilebilir çıktı" gerekçesiyle.
+**Sıralama:** [idea-atlas](https://github.com/huseyin-karaoglu/idea-atlas) içinde 3. sıra — 79,0/100 (2026-12-16).
 
 ## Neden üç durum
 
@@ -79,4 +79,4 @@ python3 -m unittest discover -s tests -t . -v   # 6 test
 
 ## Lisans
 
-MIT. Yazan: **Hüseyin Karaoğlu**.
+MIT. Yazan: **Hüseyin Karaoğlu** — Kritik Altyapı ve Veri Merkezi Yöneticisi · 20+ yıl BT altyapı; 2018'den beri test ve devreye alma.
