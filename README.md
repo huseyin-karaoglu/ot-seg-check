@@ -1,4 +1,4 @@
-# ot-segcheck
+# ot-seg-check
 
 OT/IT segmentasyonunu **politika-akış** düzeyinde denetler: niyet (izin/ret kuralları) ile gözlenen
 akışı karşılaştırır ve üç durumlu rapor üretir — `kanit`, `bilinmiyor`, `uygunsuz`. Bağımlılık yok.
@@ -6,7 +6,7 @@ akışı karşılaştırır ve üç durumlu rapor üretir — `kanit`, `bilinmiy
 > Kapsam notu: statik analiz yalıtımı **kanıtlamaz**. Bu araç "segmented" hükmü vermez; politikanın
 > niyeti ile akışın uyumunu, dosya hash'i ve zaman damgasıyla gösterir. Sızma testi değildir.
 
-**Sıralama:** [idea-atlas](https://github.com/huseyin-karaoglu/idea-atlas) içinde 3. sıra — 79,0/100 (2026-12-16).
+**Sıralama:** [gen-idea-atlas](https://github.com/huseyin-karaoglu/gen-idea-atlas) içinde 3. sıra — 79,0/100 (2026-12-16).
 
 ## Neden üç durum
 
