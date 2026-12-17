@@ -1,5 +1,7 @@
 # ot-seg-check
 
+> **Adlandırma:** [`<alan>-<konu>-<tip>`](https://github.com/huseyin-karaoglu/gen-idea-atlas/blob/main/standards/repo-naming.md) standardına uyar.
+
 OT/IT segmentasyonunu **politika-akış** düzeyinde denetler: niyet (izin/ret kuralları) ile gözlenen
 akışı karşılaştırır ve üç durumlu rapor üretir — `kanit`, `bilinmiyor`, `uygunsuz`. Bağımlılık yok.
 
