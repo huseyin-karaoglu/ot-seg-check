@@ -18,4 +18,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover -s tests -t . -v
       - name: Demo rapor (uygunsuz varsa 1 döner, beklenen)
-        run: python -m segcheck --policy examples/policy.yaml --observed examples/observed.csv --out out || true
+        run: |
+          python -m segcheck --policy examples/policy.yaml --observed examples/observed.csv --out out
+          rc=$?
+          test "$rc" -eq 1

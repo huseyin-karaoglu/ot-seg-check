@@ -58,10 +58,23 @@ def _scalar(s: str):
 
 
 def parse_policy(path: str | Path) -> dict:
-    """Küçük YAML alt kümesi: zones listesi + allow/deny kural listeleri."""
+    """Küçük YAML alt kümesi: zones listesi + allow/deny kural listeleri (JSON da kabul)."""
     p = Path(path)
     if p.suffix.lower() == ".json":
-        return json.loads(p.read_text(encoding="utf-8"))
+        data = json.loads(p.read_text(encoding="utf-8"))
+        rules: list[Rule] = []
+        if isinstance(data.get("rules"), list):
+            for row in data["rules"]:
+                rules.append(Rule(str(row.get("src", "")).lower(), str(row.get("dst", "")).lower(),
+                                  str(row.get("port", "*")), str(row.get("decision", "allow"))))
+        else:
+            for key, decision in (("allow", "allow"), ("deny", "deny")):
+                for row in data.get(key) or []:
+                    if isinstance(row, dict):
+                        rules.append(Rule(str(row.get("src", "")).lower(), str(row.get("dst", "")).lower(),
+                                          str(row.get("port", "*")), decision))
+        _validate(rules)
+        return {"zones": data.get("zones", []), "rules": rules}
     zones: list[str] = []
     rules: list[Rule] = []
     section = None
@@ -81,10 +94,16 @@ def parse_policy(path: str | Path) -> dict:
             continue
         if section in ("allow", "deny"):
             if txt.startswith("- "):
-                item = txt[2:]
+                item = txt[2:].strip()
                 current = {}
                 rules.append(Rule("", "", "", "allow" if section == "allow" else "deny"))
-                if ":" in item:
+                if item.startswith("{") and item.endswith("}"):
+                    for part in item[1:-1].split(","):
+                        if ":" in part:
+                            k, _, v = part.partition(":")
+                            current[k.strip()] = _scalar(v)
+                            _apply(rules[-1], current)
+                elif ":" in item:
                     k, _, v = item.partition(":")
                     current[k.strip()] = _scalar(v)
                     _apply(rules[-1], current)
@@ -92,7 +111,15 @@ def parse_policy(path: str | Path) -> dict:
                 k, _, v = txt.partition(":")
                 current[k.strip()] = _scalar(v)
                 _apply(rules[-1], current)
+    _validate(rules)
     return {"zones": zones, "rules": rules}
+
+
+def _validate(rules: list[Rule]) -> None:
+    """Boş src/dst'li kural sessizce geçmesin: politika niyeti kaybolmasın."""
+    bad = [r for r in rules if not r.src or not r.dst]
+    if bad:
+        raise ValueError(f"geçersiz kural: {len(bad)} satırda src/dst boş")
 
 
 def _apply(rule: Rule, data: dict) -> None:
